@@ -12,6 +12,7 @@ const spanClass: Record<string, string> = {
 
 export function Gallery() {
   const [active, setActive] = useState<number | null>(null);
+  const activeItem = active !== null ? gallery[active] : undefined;
 
   useEffect(() => {
     if (active === null) return;
@@ -55,7 +56,7 @@ export function Gallery() {
         </div>
       </div>
 
-      {active !== null && (
+      {activeItem && (
         <div
           role="dialog"
           aria-modal="true"
@@ -72,8 +73,8 @@ export function Gallery() {
             <X className="size-5" />
           </button>
           <img
-            src={gallery[active].src}
-            alt={gallery[active].alt}
+            src={activeItem.src}
+            alt={activeItem.alt}
             className="max-h-[85vh] max-w-[92vw] rounded-[12px] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
